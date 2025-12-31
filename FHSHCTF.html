@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>資安課程筆記彙整 - 2025</title>
+    <style>
+        :root {
+            --primary-color: #2da44e;
+            --bg-color: #f6f8fa;
+            --text-color: #24292f;
+            --code-bg: #1b1f23;
+            --code-text: #e6edf3;
+            --border-color: #d0d7de;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        header {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 { font-size: 2rem; }
+        h2 { 
+            font-size: 1.5rem; 
+            background: #f1f8ff;
+            padding: 10px;
+            border-left: 5px solid var(--primary-color);
+            margin-top: 40px;
+        }
+        h3 { color: #57606a; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
+
+        /* 代碼區塊樣式 */
+        .code-container {
+            position: relative;
+            margin: 15px 0;
+        }
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 16px;
+            overflow: auto;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #30363d;
+            color: #c9d1d9;
+            border: 1px solid #f0f6fc1a;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+        .copy-btn:hover { background-color: #388bfd; color: white; }
+
+        /* 表格樣式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        table th, table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+        table th { background-color: var(--bg-color); }
+
+        .tip {
+            background-color: #fff8c5;
+            border: 1px solid #d4a017;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #6e7781;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🔐 資訊安全課堂筆記整合</h1>
+        <p>包含 WSL 環境建置、滲透工具使用及檔案結構分析</p>
+    </header>
+
+    <!-- 第一部分 -->
+    <section>
+        <h2>第一階段：WSL 環境與滲透工具 (12/04 - 12/05)</h2>
+        
+        <h3>1. WSL 與 Python 環境快速安裝</h3>
+        <p>請依序點擊複製並在終端機 (PowerShell/Ubuntu) 貼上：</p>
+        
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">複製指令</button>
+            <pre><code>wsl --install -d ubuntu-22.04</code></pre>
+        </div>
+
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">複製指令</button>
+            <pre><code>sudo apt update && sudo apt install -y python3-pip</code></pre>
+        </div>
+
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">複製指令</button>
+            <pre><code>export PATH=/bin:$HOME/.local/bin:$PATH
+pip install dirsearch sqlmap</code></pre>
+        </div>
+
+        <h3>2. 工具使用範例</h3>
+        <p><strong>dirsearch (目錄爆破):</strong></p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">複製指令</button>
+            <pre><code>dirsearch -u http://10.0.1.2:8000/ --random-agent</code></pre>
+        </div>
+
+        <p><strong>sqlmap (SQL 注入):</strong></p>
+        <div class="code-container">
+            <button class="copy-btn" onclick="copyCode(this)">複製指令</button>
+            <pre><code>sqlmap -u https://ctf.hackme.quest/login0/ --random-agent --prefix "/''/"</code></pre>
+        </div>
+    </section>
+
+    <!-- 第二部分 -->
+    <section>
+        <h2>第二階段：檔案結構分析 (12/19)</h2>
+        
+        <h3>1. 名詞定義</h3>
+        <table>
+            <tr><th>名詞</th><th>定義</th></tr>
+            <tr><td>File Structure</td><td>檔案結構</td></tr>
+            <tr><td>File Signature</td><td>檔案簽名</td></tr>
+            <tr><td>Magic Number</td><td>以簡短的簽名定義開頭（通常在檔案最前方）</td></tr>
+            <tr><td>File Fix</td><td>檔案修復（修正損壞的標頭或副檔名）</td></tr>
+            <tr><td>Steganography</td><td>隱寫術（將資訊隱藏在其他檔案中）</td></tr>
+            <tr><td>副檔名</td><td>定義電腦以何種應用程式開啟檔案</td></tr>
+        </table>
+
+        <h3>2. 檔案結構組成 Structure</h3>
+        <ul>
+            <li><strong>Start:</strong> 使用 File Signature 定義開頭</li>
+            <li><strong>Header:</strong> 標頭資訊</li>
+            <li><strong>Body:</strong> 檔案本體數據</li>
+            <li><strong>Terminator:</strong> 結束符號（可有可無）</li>
+        </ul>
+
+        <h3>3. 檔案修復教學 (File Fix)</h3>
+        <p>當檔案無法開啟時，可以嘗試以下步驟：</p>
+        <ol>
+            <li>檢查真實檔案類型，更改對應副檔名。</li>
+            <li><strong>利用 WSL 檢查：</strong>
+                <div class="code-container">
+                    <button class="copy-btn" onclick="copyCode(this)">複製指令</button>
+                    <pre><code>sudo apt install file
+file [檔案名稱]</code></pre>
+                </div>
+            </li>
+            <li><strong>檢查元碼 (Hex)：</strong> 查看第一行前八碼，對比 File Signature。</li>
+            <li><strong>使用 AI 輔助：</strong> 提供前八碼給 AI，詢問其對應的檔案格式。</li>
+        </ol>
+
+        <div class="tip">
+            <strong>💡 實用小工具：</strong><br>
+            1. <b>查看檔案元碼：</b> 使用 Hex Editor 線上工具。<br>
+            2. <b>StegOnline：</b> <a href="https://stegonline.georgeom.net/" target="_blank">點我前往</a> (查看檔案隱藏資訊或副檔名)。
+        </div>
+    </section>
+
+    <section class="tip">
+        <strong>🚩 隊友專屬 Tips：</strong><br>
+        1. 測試密碼紀錄：<code>admin123</code><br>
+        2. 記得利用瀏覽器 <b>F12 > Network</b> 檢查登入時送出的封包資料。
+    </section>
+
+    <footer>
+        <p>姚鈞凱 課堂筆記整合版 | 1204 - 1219</p>
+    </footer>
+</div>
+
+<script>
+    function copyCode(button) {
+        const code = button.nextElementSibling.innerText;
+        navigator.clipboard.writeText(code).then(() => {
+            const originalText = button.innerText;
+            button.innerText = "✅ 已複製";
+            button.style.backgroundColor = "#2da44e";
+            setTimeout(() => {
+                button.innerText = originalText;
+                button.style.backgroundColor = "#30363d";
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
